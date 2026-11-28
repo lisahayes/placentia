@@ -1,1 +1,3 @@
-# Clean URL redirects — Cloudflare Pages
+# Cloudflare Pages redirects. Directory index pages resolve natively, so no slash rules are needed.
+/blog/hard-water-12-18-grains-placentia-copper-pipes/ /blog/hard-water-copper-pipes-placentia/ 301
+/blog/hard-water-12-18-grains-placentia-copper-pipes /blog/hard-water-copper-pipes-placentia/ 301

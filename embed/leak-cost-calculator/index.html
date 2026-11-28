@@ -1,0 +1,103 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta name="robots" content="noindex, nofollow"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Leak Cost Calculator Widget | Placentia Leak Repair Experts</title>
+<link rel="canonical" href="https://placentialeakrepairpros.com/embed/leak-cost-calculator/"> <link rel="stylesheet" href="/css/style.css"> <script>function rateVal(id,d){var e=document.getElementById(id);var v=e?parseFloat(e.value):NaN;return (isNaN(v)||v<0)?d:v;}</script>
+</head> <body class="embed"> <div class="embed-page-body"> <div class="rate-note" role="note"><p><strong>Rates are estimates. Check your own bill.</strong> The rate fields start with Golden State Water's published Tier 1 residential rate for Placentia, $4.921 per CCF (Schedule R3-1-R, effective January 1, 2026), and the City of Placentia single-family sewer rate of $0.55 per CCF. Your bill may add surcharges, higher tiers or fixed fees, and some homes are served by Yorba Linda Water District. Enter the rates printed on your own bill for the most accurate figure.</p></div><div class="tool-card"> <h3>Enter Leak Details</h3> <div class="tool-row"> <label>Leak type</label> <div class="btn-group"> <button class="btn-choice ltype-btn active" data-type="faucet">Dripping faucet</button> <button class="btn-choice ltype-btn" data-type="toilet">Running toilet</button> <button class="btn-choice ltype-btn" data-type="stream">Trickle / stream</button> <button class="btn-choice ltype-btn" data-type="irrigation">Sprinkler / irrigation</button> </div> </div> <div class="tool-row" id="lc_drip_row"> <label for="lc_drips">Drips per minute</label> <div class="btn-group"> <button class="btn-choice drip-btn" data-drips="10">Slow (10)</button> <button class="btn-choice drip-btn active" data-drips="60">Steady (60)</button> <button class="btn-choice drip-btn" data-drips="120">Fast (120)</button> </div> <input type="number" class="tool-input" id="lc_drips" value="60" min="1" max="600" step="1"> </div> <div class="tool-row" id="lc_toilet_row" style="display:none;"> <label for="lc_toilet_gpd">Gallons per day (typical running toilet: 480)</label> <input type="number" class="tool-input" id="lc_toilet_gpd" value="480" min="1" step="1"> </div> <div class="tool-row" id="lc_stream_row" style="display:none;"> <label for="lc_stream_gph">Gallons per hour</label> <input type="number" class="tool-input" id="lc_stream_gph" value="2" min="0.1" step="0.1"> </div> <div class="tool-row" id="lc_irrig_row" style="display:none;"> <label for="lc_irrig_gph">Gallons per hour</label> <input type="number" class="tool-input" id="lc_irrig_gph" value="60" min="1" step="1"> </div> <div class="tool-row" id="lc_irrig_note" style="display:none;"> <p class="result-note">Outdoor leaks do not add to your sewer bill. Only the Golden State Water cost applies.</p> </div> <div class="tool-row"> <label for="lc_count">Number of leaking fixtures</label> <input type="number" class="tool-input" id="lc_count" value="1" min="1" max="20" step="1"> </div> <div class="tool-row"><label for="rate_water">Water rate from your bill ($ per CCF)</label><input type="number" class="tool-input" id="rate_water" value="4.921" min="0" step="0.001"><p class="tool-help">Prefilled with Golden State Water's published Tier 1 rate. Replace it with your own rate.</p></div><div class="tool-row"><label for="rate_sewer">Sewer rate from your bill ($ per CCF, enter 0 if none)</label><input type="number" class="tool-input" id="rate_sewer" value="0.55" min="0" step="0.01"><p class="tool-help">Prefilled with the City of Placentia single-family sewer rate.</p></div><button class="btn-calculate" id="lcCalcBtn">Calculate Cost</button> <div class="tool-result" id="lcResultWrap"> <div id="lcResult"></div> </div> </div> <p class="embed-credit">Powered by <a href="https://placentialeakrepairpros.com" rel="dofollow">Placentia Leak Repair Experts</a></p> </div> <script>
+
+(function() {
+  var GSWC_T1    = 4.921;
+  var GSWC_T2    = 5.659;
+  var SEWER_RATE = 0.55;
+  var CCF_GAL    = 748;
+  var BSLN_CCF   = 10;
+  var TEL_JS     = "tel:+17147508637";
+  var PH_JS      = "(714)\u00a0750-8637";
+
+  var leakType   = "faucet";
+  var dripsPerMin = 60;
+
+  function setLeakType(t) {
+    leakType = t;
+    document.querySelectorAll(".ltype-btn").forEach(function(b) {
+      b.classList.toggle("active", b.dataset.type === t);
+    });
+    document.getElementById("lc_drip_row").style.display   = (t === "faucet")     ? "" : "none";
+    document.getElementById("lc_toilet_row").style.display = (t === "toilet")     ? "" : "none";
+    document.getElementById("lc_stream_row").style.display = (t === "stream")     ? "" : "none";
+    document.getElementById("lc_irrig_row").style.display  = (t === "irrigation") ? "" : "none";
+    document.getElementById("lc_irrig_note").style.display = (t === "irrigation") ? "" : "none";
+  }
+
+  function setDrips(n) {
+    dripsPerMin = n;
+    document.getElementById("lc_drips").value = n;
+    document.querySelectorAll(".drip-btn").forEach(function(b) {
+      b.classList.toggle("active", parseInt(b.dataset.drips, 10) === n);
+    });
+  }
+
+  function lcCalc() {
+    var count  = parseFloat(document.getElementById("lc_count").value) || 1;
+    var gpd    = 0;
+
+    if (leakType === "faucet") {
+      var drips = parseFloat(document.getElementById("lc_drips").value) || 60;
+      gpd = (drips * 60 * 24) / 15140;
+    } else if (leakType === "toilet") {
+      gpd = parseFloat(document.getElementById("lc_toilet_gpd").value) || 480;
+    } else if (leakType === "stream") {
+      var gph = parseFloat(document.getElementById("lc_stream_gph").value) || 1;
+      gpd = gph * 24;
+    } else if (leakType === "irrigation") {
+      var igph = parseFloat(document.getElementById("lc_irrig_gph").value) || 60;
+      gpd = igph * 24;
+    }
+
+    gpd = gpd * count;
+    var perMonth  = gpd * 30.44;
+    var perYear   = gpd * 365;
+    var ccfMonth  = perMonth / CCF_GAL;
+
+    var waterCost = ccfMonth * rateVal("rate_water",GSWC_T1);
+    var sewerCost = (leakType === "irrigation") ? 0 : ccfMonth * rateVal("rate_sewer",SEWER_RATE);
+    var combined  = waterCost + sewerCost;
+
+    var bathtubs  = Math.round(perYear / 36);
+
+    var tier2Note = ((BSLN_CCF + ccfMonth) > 12)
+      ? "<div class='tier-warning'>At this leak rate your monthly usage may reach a higher billing tier. Golden State Water's published Tier 2 rate is $5.659 per CCF before surcharges, so your real cost may be higher than shown.</div>"
+      : "";
+
+    var irrigNote = (leakType === "irrigation")
+      ? "<div class='result-note'>Outdoor leaks draining to the yard do not add to your Placentia sewer bill. Only the Golden State Water cost applies here.</div>"
+      : "<div class='result-breakdown'>$" + waterCost.toFixed(2) + " water + $" + sewerCost.toFixed(2) + " sewer, at the rates entered above</div>";
+
+    var html =
+      "<p class='result-big'>$" + combined.toFixed(2) + "<small> / month</small></p>" +
+      "<p class='result-sub'>About " + Math.round(perYear).toLocaleString() + " gallons per year &nbsp;|&nbsp; " +
+        Math.round(perMonth).toLocaleString() + " gallons/month</p>" +
+      "<p class='result-cost'>About $" + combined.toFixed(2) + " per month and $" + Math.round(combined * 12).toLocaleString() +
+        " per year added to your combined water and sewer bill</p>" +
+      irrigNote +
+      tier2Note +
+      "<div class='result-note'>Equivalent to roughly " + bathtubs.toLocaleString() + " bathtubs of water per year.<br>" +
+        "Rates are estimates. Check the rates printed on your own Golden State Water bill for exact figures.</div>" +
+      "<a href='" + TEL_JS + "' class='btn btn-primary' style='margin-top:1rem;'>Call " + PH_JS + " to fix it now</a>";
+
+    document.getElementById("lcResult").innerHTML = html;
+    document.getElementById("lcResultWrap").classList.add("visible");
+  }
+
+  // Boot - attach all listeners
+  document.querySelectorAll(".ltype-btn").forEach(function(b) {
+    b.addEventListener("click", function() { setLeakType(b.dataset.type); });
+  });
+  document.querySelectorAll(".drip-btn").forEach(function(b) {
+    b.addEventListener("click", function() { setDrips(parseInt(b.dataset.drips, 10)); });
+  });
+  var calcBtn = document.getElementById("lcCalcBtn");
+  if (calcBtn) calcBtn.addEventListener("click", lcCalc);
+
+  setLeakType("faucet");
+  setDrips(60);
+})();
+
+</script> </body> </html>

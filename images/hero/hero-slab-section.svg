@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="t d" font-family="ui-monospace,Menlo,Consolas,monospace">
+<title id="t">Slab leak cross-section drawing</title><desc id="d">Technical drawing of a concrete slab with a copper supply pipe beneath it. A small leak under the pipe wets the soil while an acoustic sensor on the floor surface listens for the sound of escaping water.</desc>
+<defs>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#1F4E79" stroke-opacity=".10"/></pattern>
+<pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#E8E4D8"/><path d="M0 0V10" stroke="#0F2133" stroke-opacity=".35" stroke-width="1.2"/></pattern>
+<pattern id="soil" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#EFE9DA"/><circle cx="3" cy="4" r="1.2" fill="#9C917A"/><circle cx="10" cy="9" r="1.4" fill="#9C917A"/><circle cx="6" cy="12" r=".9" fill="#9C917A"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F2133"/></marker>
+</defs>
+<rect width="800" height="600" fill="#FBFAF6"/><rect width="800" height="600" fill="url(#grid)"/>
+
+<rect x="40" y="395" width="720" height="165" fill="url(#soil)" stroke="#0F2133" stroke-width="2"/>
+<rect x="40" y="320" width="720" height="75" fill="url(#hatch)" stroke="#0F2133" stroke-width="2"/>
+<rect x="40" y="306" width="720" height="14" fill="#CFE0EE" stroke="#0F2133" stroke-width="2"/>
+<rect x="40" y="410" width="720" height="26" fill="#C98B52" stroke="#0F2133" stroke-width="2.5"/><path d="M40 418H760" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+<ellipse cx="470" cy="470" rx="105" ry="46" fill="#4F8FC4" fill-opacity=".28" stroke="#4F8FC4" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M470 436V452M458 438L452 456M482 438L488 456M446 444L436 458M494 444L504 458" stroke="#4F8FC4" stroke-width="4" stroke-linecap="round"/>
+<circle cx="470" cy="436" r="14" fill="none" stroke="#B04D08" stroke-width="3"/><path d="M470 416V456M450 436H490" stroke="#B04D08" stroke-width="2"/>
+<rect x="446" y="282" width="48" height="24" rx="4" fill="#0F2133" stroke="#0F2133"/><rect x="454" y="274" width="32" height="8" rx="2" fill="#B04D08"/>
+<path d="M452 330C456 352 462 372 470 392M488 330C484 352 478 372 470 392" stroke="#B04D08" stroke-width="2.4" fill="none" stroke-dasharray="3 5"/>
+<path d="M430 322C436 350 448 376 470 398M510 322C504 350 492 376 470 398" stroke="#B04D08" stroke-width="1.8" fill="none" stroke-opacity=".6" stroke-dasharray="3 6"/>
+<path d="M120 313L120 250" stroke="#0F2133" stroke-width="1.3" fill="none"/><circle cx="120" cy="313" r="3" fill="#0F2133"/><text x="60" y="238" font-size="12" text-anchor="start" fill="#0F2133" letter-spacing=".6">FLOOR FINISH</text>
+<path d="M200 360L200 290" stroke="#0F2133" stroke-width="1.3" fill="none"/><circle cx="200" cy="360" r="3" fill="#0F2133"/><text x="150" y="278" font-size="12" text-anchor="start" fill="#0F2133" letter-spacing=".6">CONCRETE SLAB</text>
+<path d="M250 423L250 500" stroke="#0F2133" stroke-width="1.3" fill="none"/><circle cx="250" cy="423" r="3" fill="#0F2133"/><text x="168" y="518" font-size="12" text-anchor="start" fill="#0F2133" letter-spacing=".6">COPPER SUPPLY LINE</text>
+<path d="M494 290L600 230" stroke="#0F2133" stroke-width="1.3" fill="none"/><circle cx="494" cy="290" r="3" fill="#0F2133"/><text x="530" y="218" font-size="12" text-anchor="start" fill="#0F2133" letter-spacing=".6">ACOUSTIC SENSOR</text>
+<path d="M545 470L640 520" stroke="#0F2133" stroke-width="1.3" fill="none"/><circle cx="545" cy="470" r="3" fill="#0F2133"/><text x="560" y="538" font-size="12" text-anchor="start" fill="#0F2133" letter-spacing=".6">WET SOIL</text>
+<rect x="292" y="440" width="104" height="22" fill="#fff" stroke="#B04D08"/><text x="300" y="455" font-size="12" text-anchor="start" fill="#B04D08" letter-spacing=".6">LEAK POINT</text><path d="M396 451L452 442" stroke="#B04D08" stroke-width="1.6"/>
+<text x="60" y="70" font-size="20" text-anchor="start" fill="#0F2133" letter-spacing=".6">SLAB LEAK LOCATING</text><text x="60" y="96" font-size="12" text-anchor="start" fill="#1F4E79" letter-spacing=".6">SENSOR LISTENS FROM THE FLOOR SURFACE</text>
+
+<g transform="translate(550,566)"><rect width="238" height="24" fill="#fff" stroke="#0F2133" stroke-width="1.5"/><text x="10" y="16" font-size="11" letter-spacing="1" fill="#0F2133">FIG. 01 / SLAB SECTION</text></g>
+</svg>
